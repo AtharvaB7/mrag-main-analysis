@@ -1,0 +1,16 @@
+# @package retrieval
+name: "dense_image_siglip"
+type: "dense"
+top_k: 5
+# CORRECTED from dense.yaml: queries with the query IMAGE (visual similarity
+# search) instead of the question text. See retrieval/dense_embedding.py
+# docstring for why text-querying performed badly on MRAG-Bench (recall
+# ~0.01-0.02) -- questions are deliberately generic and never describe the
+# image's specific content, so there's nothing for a text embedding to match.
+hf_id: "google/siglip-so400m-patch14-384"
+embedding_dim: 1152
+index_type: "flat_ip"
+normalize_embeddings: true
+embed_batch_size: 32
+dtype: "float16"
+query_mode: "image"

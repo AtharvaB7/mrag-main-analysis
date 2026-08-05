@@ -1,0 +1,20 @@
+# @package retrieval
+name: "hybrid_image_rrf"
+type: "hybrid"
+top_k: 5
+# CORRECTED from hybrid.yaml: the dense arm uses image-to-image query
+# (query_mode: image) instead of text-to-image. The sparse (BM25) arm stays
+# text-based -- BM25 has no notion of an image query, so this hybrid
+# combines a lexical text-vs-caption match with a visual image-vs-image
+# match, fused by rank via RRF as before.
+rrf_k: 60
+sparse:
+  name: "sparse_bm25"
+  top_k: 10
+dense:
+  name: "dense_image_siglip"
+  top_k: 10
+  hf_id: "google/siglip-so400m-patch14-384"
+  embed_batch_size: 32
+  dtype: "float16"
+  query_mode: "image"
